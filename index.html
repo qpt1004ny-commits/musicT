@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>투두리스트</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <h1 class="app__title">투두리스트</h1>
+        <div class="view-toggle" role="tablist" aria-label="보기 전환">
+          <button id="tab-list" class="view-toggle__btn is-active" role="tab" aria-selected="true" aria-controls="panel-list">리스트</button>
+          <button id="tab-calendar" class="view-toggle__btn" role="tab" aria-selected="false" aria-controls="panel-calendar">달력</button>
+        </div>
+      </header>
+
+      <section class="composer" aria-label="할 일 추가">
+        <form id="todo-form" class="composer__form" autocomplete="off">
+          <input id="title" name="title" class="input" type="text" placeholder="할 일을 입력하세요" required />
+          <input id="date" name="date" class="input" type="date" required />
+          <input id="description" name="description" class="input" type="text" placeholder="메모 (선택)" />
+          <button id="submit-btn" class="btn btn--primary" type="submit">추가</button>
+          <button id="cancel-edit-btn" class="btn btn--ghost" type="button" hidden>취소</button>
+        </form>
+      </section>
+
+      <main class="panels">
+        <section id="panel-list" class="panel is-active" role="tabpanel" aria-labelledby="tab-list">
+          <div class="list-toolbar">
+            <div class="chip-group">
+              <button class="chip is-active" data-filter="all">전체</button>
+              <button class="chip" data-filter="active">진행 중</button>
+              <button class="chip" data-filter="completed">완료</button>
+              <input id="search" class="input input--sm" type="search" placeholder="검색" />
+            </div>
+          </div>
+          <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+        </section>
+
+        <section id="panel-calendar" class="panel" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+          <div class="calendar__header">
+            <button id="prev-month" class="icon-btn" aria-label="이전 달">◀</button>
+            <div class="calendar__title" id="calendar-title">2025년 9월</div>
+            <button id="next-month" class="icon-btn" aria-label="다음 달">▶</button>
+          </div>
+          <div class="calendar">
+            <div class="calendar__grid" role="grid" aria-label="달력">
+              <div class="calendar__weekday">일</div>
+              <div class="calendar__weekday">월</div>
+              <div class="calendar__weekday">화</div>
+              <div class="calendar__weekday">수</div>
+              <div class="calendar__weekday">목</div>
+              <div class="calendar__weekday">금</div>
+              <div class="calendar__weekday">토</div>
+              <div id="calendar-cells" class="calendar__cells"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app__footer">
+        <span>로컬에 안전하게 저장됩니다</span>
+      </footer>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+  </html>
+
+
